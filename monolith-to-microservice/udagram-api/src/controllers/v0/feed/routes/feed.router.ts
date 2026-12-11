@@ -43,7 +43,11 @@ router.get('/', async (req: Request, res: Response) => {
 // Get a feed resource
 router.get('/:id',
     async (req: Request, res: Response) => {
-      const {id} = req.params;
+      const id = req.params.id;
+      if (typeof id !== 'string') {
+        res.status(400).send('Invalid feed identifier');
+        return;
+      }
       const item = await FeedItem.findByPk(id);
       res.send(item);
     });
@@ -52,7 +56,11 @@ router.get('/:id',
 router.get('/signed-url/:fileName',
   requireAuth,
   async (req: Request, res: Response) => {
-    const {fileName} = req.params;
+    const fileName = req.params.fileName;
+    if (typeof fileName !== 'string') {
+      res.status(400).send('Invalid file name');
+      return;
+    }
     const url = await AWS.getPutSignedUrl(fileName);
     res.status(201).send({url: url});
   });

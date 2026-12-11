@@ -7,10 +7,12 @@ const router: Router = Router();
 
 router.use('/auth', AuthRouter);
 
-router.get('/');
-
 router.get('/:id', async (req: Request, res: Response) => {
-  const {id} = req.params;
+  const id = req.params.id;
+  if (typeof id !== 'string') {
+    res.status(400).send('Invalid user identifier');
+    return;
+  }
   const item = await User.findByPk(id);
   res.send(item);
 });
