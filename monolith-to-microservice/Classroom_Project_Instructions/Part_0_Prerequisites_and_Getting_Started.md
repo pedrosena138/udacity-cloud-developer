@@ -124,7 +124,7 @@ The project uses an AWS S3 bucket to store image files.
             "Principal":"*",
             "Action":"s3:*",
             "Effect":"Allow",
-            "Resource":"arn:aws:s3:::test-nd9990-dev-wc"
+            "Resource":"arn:aws:s3:::[bucket-name]"
          }
       ]
    }
